@@ -21,7 +21,37 @@ def replay(events, url, out):
 
     Khi bị kẹt, xem docs/PSEUDOCODE.md và Ch7 s75–s82.
     """
-    raise NotImplementedError("TODO S4: replay")
+    records = read_jsonl(events)
+    for event in records:
+        validate(event)
+    parsed = urlsplit(url)
+    if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+        raise ValueError("Invalid Marquez endpoint")
+    codes = []
+    for event in records:
+        req = Request(url, data=canonical(event).encode("utf-8"),
+                      headers={"Content-Type": "application/json"}, method="POST")
+        with urlopen(req, timeout=30) as response:
+            if response.status not in (200, 201):
+                raise RuntimeError(f"Marquez rejected the event: HTTP {response.status}")
+            codes.append(response.status)
+    base = f"{parsed.scheme}://{parsed.netloc}/api/v1"
+    namespace = quote(NAMESPACE, safe="")
+    with urlopen(f"{base}/namespaces/{namespace}/jobs", timeout=30) as response:
+        jobs = json.load(response)
+    verified = []
+    for name in sorted({event["job"]["name"] for event in records}):
+        expected = {e["run"]["runId"] for e in records if e["job"]["name"] == name}
+        with urlopen(f"{base}/namespaces/{namespace}/jobs/{quote(name, safe='')}/runs", timeout=30) as response:
+            runs = json.load(response)
+        actual = {r["id"] for r in runs.get("runs", [])}
+        if not expected <= actual:
+            raise RuntimeError("Marquez run IDs do not match submitted events")
+        verified.append({"job": name, "run_ids": sorted(expected)})
+    with urlopen(f"{base}/lineage?nodeId=" + quote(f"dataset:{NAMESPACE}:silver.orders", safe=""), timeout=30) as response:
+        graph = json.load(response)
+    write_json(out, {"http_codes": codes, "jobs": jobs, "verified_runs": verified, "lineage": graph})
+    return codes
 
 
 if __name__ == "__main__":

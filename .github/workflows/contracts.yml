@@ -1,5 +1,6 @@
 name: Contracts
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - contracts/orders.odcs.yaml
@@ -7,6 +8,7 @@ permissions:
   contents: read
 jobs:
   contract-gate:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -41,3 +43,81 @@ jobs:
         with:
           name: contract-results-${{ matrix.python }}
           path: base/results/ci/results.xml
+
+  stretch-validation:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      PYTHONUTF8: '1'
+      LLM_MODE: mock
+      LAB_OPA_BIN: ${{ github.workspace }}/.work/tools/opa
+      COMPOSE_PROJECT_NAME: day20-stretch
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install locked tools
+        run: |
+          python -m pip install uv==0.13.10
+          uv sync --locked --extra gx --extra obs
+          uv tool install --python 3.12 'datacontract-cli[duckdb]==1.2.12'
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          mkdir -p .work/tools
+          curl -fL --retry 3 https://github.com/open-policy-agent/opa/releases/download/v1.23.0/opa_linux_amd64_static -o "$LAB_OPA_BIN"
+          echo "5a3fe2aee94c370a5cdf59acca2101e2a48ae17d2cf911d45f0af6cdd3fe4e6a  $LAB_OPA_BIN" | sha256sum -c -
+          chmod +x "$LAB_OPA_BIN"
+      - name: Run core and independent stretch tools
+        run: |
+          .venv/bin/python check_setup.py
+          .venv/bin/python run.py all
+          .venv/bin/python stretch/dcc_parity.py
+          .venv/bin/python -m stretch.orchestrated_lineage
+          .venv/bin/python evaluate.py
+      - name: Start Marquez and monitoring services
+        run: |
+          .venv/bin/python run.py up
+          docker compose --profile obs up -d --wait
+      - name: Verify live Marquez and all public tests
+        run: |
+          .venv/bin/python stretch/replay_lineage.py
+          .venv/bin/python -m pytest tests -q --timeout=240 --junitxml=results/stretch/all_tests.xml
+      - name: Verify Pushgateway and Prometheus
+        run: |
+          .venv/bin/python -c 'from pathlib import Path; from stretch.quality_metrics import push_metrics; code = push_metrics(Path("results/stretch/quality.prom").read_text(), "http://127.0.0.1:29204"); assert code == 200; print("Pushgateway HTTP", code)'
+          .venv/bin/python - <<'PY'
+          import json
+          import time
+          from pathlib import Path
+          from urllib.request import urlopen
+          from lib.io import write_json
+          url = "http://127.0.0.1:29205/api/v1/query?query=n20_quality_rule_pass_ratio"
+          for attempt in range(8):
+              data = json.load(urlopen(url, timeout=10))
+              values = {row["metric"]["rule_id"]: float(row["value"][1]) for row in data.get("data", {}).get("result", [])}
+              if values == {"Q01": 1.0, "Q03": 0.9825}:
+                  break
+              time.sleep(5)
+          assert data["status"] == "success" and values == {"Q01": 1.0, "Q03": 0.9825}
+          write_json(Path("results/stretch/prometheus_query.json"), data)
+          PY
+      - name: Packaging checks
+        run: |
+          .venv/bin/python run.py submit-check
+          .venv/bin/python -m labkit
+      - name: Capture service logs and clean up
+        if: always()
+        run: |
+          mkdir -p results/stretch
+          docker compose --profile marquez --profile obs logs --no-color > results/stretch/services.log 2>&1 || true
+          .venv/bin/python run.py down
+          docker compose --profile obs down -v
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: day20-stretch-evidence
+          path: results/
+          retention-days: 14
