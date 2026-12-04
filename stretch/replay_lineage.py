@@ -69,17 +69,34 @@ def replay(events, url, out):
         if not expected <= actual:
             raise RuntimeError("Marquez run IDs do not match submitted events")
         verified.append({"job": name, "run_ids": sorted(expected)})
-    # Marquez 0.51.1 NodeId parsing splits the URN namespace at colons.
-    # Query by run UUID instead of changing the lab's canonical namespace.
-    graphs = {}
+    # Read persisted dependencies through the job API. Marquez 0.51.1's
+    # NodeId parser cannot represent this URN, and its runlineage query has
+    # an upstream SQL mapping defect. Job details expose the same directed
+    # dataset -> job -> dataset relationships without either graph endpoint.
+    graphs, observed_edges, expected_edges = {}, set(), set()
     for item in verified:
-        for identifier in item["run_ids"]:
-            with urlopen(f"{base}/runlineage/upstream?runId={quote(identifier, safe='')}", timeout=30) as response:
-                graphs[identifier] = json.load(response)
+        name = item["job"]
+        with urlopen(f"{base}/namespaces/{namespace}/jobs/{quote(name, safe='')}", timeout=30) as response:
+            detail = json.load(response)
+        graphs[name] = detail
+        terminal = next(e for e in records if e["job"]["name"] == name and e["eventType"] == "COMPLETE")
+        for side in ("inputs", "outputs"):
+            expected = {(d["namespace"], d["name"]) for d in terminal[side]}
+            observed = {(d["namespace"], d["name"]) for d in detail[side]}
+            if expected != observed:
+                raise RuntimeError(f"Persisted {side} differ from the declared graph for {name}")
+            for ns, dataset_name in expected:
+                edge = (f"dataset:{ns}:{dataset_name}", f"job:{NAMESPACE}:{name}")
+                expected_edges.add(edge if side == "inputs" else edge[::-1])
+            for ns, dataset_name in observed:
+                edge = (f"dataset:{ns}:{dataset_name}", f"job:{NAMESPACE}:{name}")
+                observed_edges.add(edge if side == "inputs" else edge[::-1])
     write_jsonl(Path(out).with_name("marquez_replayed_events.jsonl"), transport)
     write_json(out, {"http_codes": codes, "jobs": jobs, "verified_runs": verified,
-                    "lineage": {"endpoint": "runlineage/upstream", "graphs": graphs},
-                    "transport_note": "Schema facets added from declared column edges; original CP4 events unchanged. Run UUID queries avoid Marquez 0.51.1 URN NodeId parsing ambiguity."})
+                    "lineage": {"endpoint": "namespaces/{namespace}/jobs/{job}", "graphs": graphs,
+                                "expected_edges": sorted(expected_edges), "observed_edges": sorted(observed_edges),
+                                "matched": observed_edges == expected_edges},
+                    "transport_note": "Schema facets added from declared column edges; original CP4 events unchanged. Directed graph compared against persisted job inputs/outputs; avoids Marquez 0.51.1 URN NodeId parsing and upstream SQL defects."})
     return codes
 
 
