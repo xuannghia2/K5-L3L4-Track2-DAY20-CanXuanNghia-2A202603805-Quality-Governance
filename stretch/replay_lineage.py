@@ -8,9 +8,9 @@ import json
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from lib.io import canonical, read_jsonl, write_json
+from lib.io import canonical, read_jsonl, write_json, write_jsonl
 from lib.paths import RESULTS
-from lib.runevent import NAMESPACE, validate
+from lib.runevent import NAMESPACE, PRODUCER, validate
 
 
 def replay(events, url, out):
@@ -27,8 +27,29 @@ def replay(events, url, out):
     parsed = urlsplit(url)
     if parsed.scheme not in {"http", "https"} or not parsed.hostname:
         raise ValueError("Invalid Marquez endpoint")
-    codes = []
+    # Marquez persists column lineage only when fields also occur in a schema facet.
+    # Enrich transport copies; the original CP4 evidence remains unchanged.
+    from collections import defaultdict
+    from copy import deepcopy
+    fields = defaultdict(set)
     for event in records:
+        for output in event["outputs"]:
+            for field, details in output.get("facets", {}).get("columnLineage", {}).get("fields", {}).items():
+                fields[(output["namespace"], output["name"])].add(field)
+                for source in details["inputFields"]:
+                    fields[(source["namespace"], source["name"])].add(source["field"])
+    transport = deepcopy(records)
+    for event in transport:
+        for dataset in event["inputs"] + event["outputs"]:
+            names = fields[(dataset["namespace"], dataset["name"])]
+            if names:
+                dataset.setdefault("facets", {})["schema"] = {
+                    "_producer": PRODUCER,
+                    "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json",
+                    "fields": [{"name": name, "type": "STRING"} for name in sorted(names)]}
+        validate(event)
+    codes = []
+    for event in transport:
         req = Request(url, data=canonical(event).encode("utf-8"),
                       headers={"Content-Type": "application/json"}, method="POST")
         with urlopen(req, timeout=30) as response:
@@ -48,9 +69,17 @@ def replay(events, url, out):
         if not expected <= actual:
             raise RuntimeError("Marquez run IDs do not match submitted events")
         verified.append({"job": name, "run_ids": sorted(expected)})
-    with urlopen(f"{base}/lineage?nodeId=" + quote(f"dataset:{NAMESPACE}:silver.orders", safe=""), timeout=30) as response:
-        graph = json.load(response)
-    write_json(out, {"http_codes": codes, "jobs": jobs, "verified_runs": verified, "lineage": graph})
+    # Marquez 0.51.1 NodeId parsing splits the URN namespace at colons.
+    # Query by run UUID instead of changing the lab's canonical namespace.
+    graphs = {}
+    for item in verified:
+        for identifier in item["run_ids"]:
+            with urlopen(f"{base}/runlineage/upstream?runId={quote(identifier, safe='')}", timeout=30) as response:
+                graphs[identifier] = json.load(response)
+    write_jsonl(Path(out).with_name("marquez_replayed_events.jsonl"), transport)
+    write_json(out, {"http_codes": codes, "jobs": jobs, "verified_runs": verified,
+                    "lineage": {"endpoint": "runlineage/upstream", "graphs": graphs},
+                    "transport_note": "Schema facets added from declared column edges; original CP4 events unchanged. Run UUID queries avoid Marquez 0.51.1 URN NodeId parsing ambiguity."})
     return codes
 
 
