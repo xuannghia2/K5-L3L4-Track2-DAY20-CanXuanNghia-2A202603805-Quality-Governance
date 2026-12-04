@@ -23,4 +23,4 @@ uv sync --locked
 .\.venv\Scripts\python.exe -m labkit
 ```
 
-Core và mã S1–S14 được hoàn thành; bằng chứng stretch nằm ở results/stretch/ và được tái tạo bằng các lệnh trong stretch/README.md. Trên Windows đã chạy 115 test đạt, không skip, chỉ loại một test Marquez vì máy chưa có Docker; lượt chạy Ubuntu có Marquez được lưu riêng trong all_tests.xml. Điểm D công khai 85/85 không bao gồm 15 điểm báo cáo do giảng viên chấm và không phải điểm chính thức.
+Core và mã S1–S14 được hoàn thành; bằng chứng stretch nằm ở results/stretch/ và được tái tạo bằng các lệnh trong stretch/README.md. Trên Windows đã chạy 115 test đạt, không skip, chỉ loại một test Marquez vì máy chưa có Docker; lượt chạy Ubuntu có Marquez đạt 116 test, 0 skip, lưu trong all_tests.xml ([CI](https://github.com/xuannghia2/K5-L3L4-Track2-DAY20-CanXuanNghia-2A202603805-Quality-Governance/actions/runs/47346888821)). Điểm D công khai 85/85 không bao gồm 15 điểm báo cáo do giảng viên chấm và không phải điểm chính thức.

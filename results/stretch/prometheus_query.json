@@ -1,0 +1,32 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "__name__": "n20_quality_rule_pass_ratio",
+          "dimension": "accuracy",
+          "job": "n20_quality",
+          "rule_id": "Q01"
+        },
+        "value": [
+          1796392067.23,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "n20_quality_rule_pass_ratio",
+          "dimension": "completeness",
+          "job": "n20_quality",
+          "rule_id": "Q03"
+        },
+        "value": [
+          1796392067.23,
+          "0.9825"
+        ]
+      }
+    ]
+  }
+}

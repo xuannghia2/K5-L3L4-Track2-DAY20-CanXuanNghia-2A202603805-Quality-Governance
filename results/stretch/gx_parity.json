@@ -1,0 +1,9 @@
+{
+  "checkpoint": "orders_checkpoint",
+  "cases": {
+    "clean": true,
+    "duplicate_key": false,
+    "invalid_amount_type": false,
+    "incomplete_and_invalid": false
+  }
+}

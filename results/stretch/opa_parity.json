@@ -1,0 +1,286 @@
+{
+  "matched": 20,
+  "total": 20,
+  "cases": [
+    {
+      "request_id": "req-01",
+      "requested_region": "NORTH",
+      "python": {
+        "allow": true,
+        "reason": "ALLOW_REGION",
+        "region": "NORTH"
+      },
+      "opa": {
+        "allow": true,
+        "reason": "ALLOW_REGION",
+        "region": "NORTH"
+      }
+    },
+    {
+      "request_id": "req-02",
+      "requested_region": "SOUTH",
+      "python": {
+        "allow": true,
+        "reason": "ALLOW_REGION",
+        "region": "SOUTH"
+      },
+      "opa": {
+        "allow": true,
+        "reason": "ALLOW_REGION",
+        "region": "SOUTH"
+      }
+    },
+    {
+      "request_id": "req-03",
+      "requested_region": "SOUTH",
+      "python": {
+        "allow": false,
+        "reason": "REGION_DENIED",
+        "region": null
+      },
+      "opa": {
+        "allow": false,
+        "reason": "REGION_DENIED",
+        "region": null
+      }
+    },
+    {
+      "request_id": "req-04",
+      "requested_region": null,
+      "python": {
+        "allow": false,
+        "reason": "REGION_DENIED",
+        "region": null
+      },
+      "opa": {
+        "allow": false,
+        "reason": "REGION_DENIED",
+        "region": null
+      }
+    },
+    {
+      "request_id": "req-05",
+      "requested_region": "NORTH",
+      "python": {
+        "allow": false,
+        "reason": "RESOURCE_DENIED",
+        "region": null
+      },
+      "opa": {
+        "allow": false,
+        "reason": "RESOURCE_DENIED",
+        "region": null
+      }
+    },
+    {
+      "request_id": "req-06",
+      "requested_region": "NORTH",
+      "python": {
+        "allow": false,
+        "reason": "ACTION_DENIED",
+        "region": null
+      },
+      "opa": {
+        "allow": false,
+        "reason": "ACTION_DENIED",
+        "region": null
+      }
+    },
+    {
+      "request_id": "req-07",
+      "requested_region": "NORTH",
+      "python": {
+        "allow": false,
+        "reason": "ROLE_DENIED",
+        "region": null
+      },
+      "opa": {
+        "allow": false,
+        "reason": "ROLE_DENIED",
+        "region": null
+      }
+    },
+    {
+      "request_id": "req-08",
+      "requested_region": "NORTH",
+      "python": {
+        "allow": false,
+        "reason": "UNKNOWN_PRINCIPAL",
+        "region": null
+      },
+      "opa": {
+        "allow": false,
+        "reason": "UNKNOWN_PRINCIPAL",
+        "region": null
+      }
+    },
+    {
+      "request_id": "req-01",
+      "requested_region": "CENTRAL",
+      "python": {
+        "allow": false,
+        "reason": "REGION_DENIED",
+        "region": null
+      },
+      "opa": {
+        "allow": false,
+        "reason": "REGION_DENIED",
+        "region": null
+      }
+    },
+    {
+      "request_id": "req-02",
+      "requested_region": "NORTH",
+      "python": {
+        "allow": false,
+        "reason": "REGION_DENIED",
+        "region": null
+      },
+      "opa": {
+        "allow": false,
+        "reason": "REGION_DENIED",
+        "region": null
+      }
+    },
+    {
+      "request_id": "req-03",
+      "requested_region": "SOUTH",
+      "python": {
+        "allow": false,
+        "reason": "REGION_DENIED",
+        "region": null
+      },
+      "opa": {
+        "allow": false,
+        "reason": "REGION_DENIED",
+        "region": null
+      }
+    },
+    {
+      "request_id": "req-04",
+      "requested_region": null,
+      "python": {
+        "allow": false,
+        "reason": "REGION_DENIED",
+        "region": null
+      },
+      "opa": {
+        "allow": false,
+        "reason": "REGION_DENIED",
+        "region": null
+      }
+    },
+    {
+      "request_id": "req-05",
+      "requested_region": "CENTRAL",
+      "python": {
+        "allow": false,
+        "reason": "RESOURCE_DENIED",
+        "region": null
+      },
+      "opa": {
+        "allow": false,
+        "reason": "RESOURCE_DENIED",
+        "region": null
+      }
+    },
+    {
+      "request_id": "req-06",
+      "requested_region": "NORTH",
+      "python": {
+        "allow": false,
+        "reason": "ACTION_DENIED",
+        "region": null
+      },
+      "opa": {
+        "allow": false,
+        "reason": "ACTION_DENIED",
+        "region": null
+      }
+    },
+    {
+      "request_id": "req-07",
+      "requested_region": "SOUTH",
+      "python": {
+        "allow": false,
+        "reason": "ROLE_DENIED",
+        "region": null
+      },
+      "opa": {
+        "allow": false,
+        "reason": "ROLE_DENIED",
+        "region": null
+      }
+    },
+    {
+      "request_id": "req-08",
+      "requested_region": null,
+      "python": {
+        "allow": false,
+        "reason": "UNKNOWN_PRINCIPAL",
+        "region": null
+      },
+      "opa": {
+        "allow": false,
+        "reason": "UNKNOWN_PRINCIPAL",
+        "region": null
+      }
+    },
+    {
+      "request_id": "req-01",
+      "requested_region": "CENTRAL",
+      "python": {
+        "allow": false,
+        "reason": "REGION_DENIED",
+        "region": null
+      },
+      "opa": {
+        "allow": false,
+        "reason": "REGION_DENIED",
+        "region": null
+      }
+    },
+    {
+      "request_id": "req-02",
+      "requested_region": "NORTH",
+      "python": {
+        "allow": false,
+        "reason": "REGION_DENIED",
+        "region": null
+      },
+      "opa": {
+        "allow": false,
+        "reason": "REGION_DENIED",
+        "region": null
+      }
+    },
+    {
+      "request_id": "req-03",
+      "requested_region": "SOUTH",
+      "python": {
+        "allow": false,
+        "reason": "REGION_DENIED",
+        "region": null
+      },
+      "opa": {
+        "allow": false,
+        "reason": "REGION_DENIED",
+        "region": null
+      }
+    },
+    {
+      "request_id": "req-04",
+      "requested_region": null,
+      "python": {
+        "allow": false,
+        "reason": "REGION_DENIED",
+        "region": null
+      },
+      "opa": {
+        "allow": false,
+        "reason": "REGION_DENIED",
+        "region": null
+      }
+    }
+  ]
+}

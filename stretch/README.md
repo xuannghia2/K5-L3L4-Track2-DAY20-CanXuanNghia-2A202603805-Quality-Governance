@@ -40,3 +40,9 @@ Windows dùng `.venv\Scripts\python.exe`, khai báo biến bằng `$env:...`; Do
 | S14 | Đọc retention ODCS, phân biệt personal/breach_record/aggregate, legal hold; DSAR 2 ngày làm việc và 10/15/20 ngày lịch | `retention.json` |
 
 `provenance.json` ghi commit và runtime sinh bằng chứng. `all_tests.xml` là báo cáo test thực tế của runner. Không coi test skip là đạt. S11 dùng mô phỏng fixture theo yêu cầu, không giả nhận đã chạy Airflow thật; S5 dùng mock 0 USD, không giả nhận đã gọi LLM live. S14 dùng giả định 1 năm=365 ngày khi đọc hợp đồng, nhưng kiểm hạn hồ sơ vi phạm bằng mốc lịch 5 năm sau khắc phục; cách tính DSAR là mô hình của lab, xem [LEGAL_NOTES](../docs/LEGAL_NOTES.md).
+
+## Kết quả kiểm chứng
+
+[GitHub Actions thành công](https://github.com/xuannghia2/K5-L3L4-Track2-DAY20-CanXuanNghia-2A202603805-Quality-Governance/actions/runs/47346888821) chạy commit `3b0dd4878e8b23f2cf5de80101b8e29e5601e520`: **116 test đạt, 0 lỗi, 0 skip**; D core **85/85**. OPA đạt 6 policy test và parity 20/20; DCC ghi 3 JUnit với 17 kiểm tra đạt mỗi ca; Marquez nhận 8 sự kiện, kiểm đủ 4 run UUID và đối chiếu hướng cạnh từ dữ liệu job/dataset đã lưu trong API; Pushgateway/Prometheus đọc lại Q01=1, Q03=0,9825. Bộ test trên Windows có 115 test đạt, loại riêng một test cần Docker.
+
+Bằng chứng CI được tải nguyên trạng vào results/ (không đưa log dịch vụ tạm vào bài nộp). S11 thực hiện mô phỏng fixture như yêu cầu; chưa chạy tùy chọn Airflow thật. S5 dùng mock 0 USD; chưa chạy tùy chọn LLM live. Không tự nhận điểm bonus chính thức.

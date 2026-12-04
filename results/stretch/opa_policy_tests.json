@@ -1,0 +1,62 @@
+[
+  {
+    "location": {
+      "file": "/home/runner/work/K5-L3L4-Track2-DAY20-CanXuanNghia-2A202603805-Quality-Governance/K5-L3L4-Track2-DAY20-CanXuanNghia-2A202603805-Quality-Governance/policy/orders_authz_test.rego",
+      "row": 8,
+      "col": 1
+    },
+    "package": "data.orders_authz",
+    "name": "test_allow",
+    "duration": 400633
+  },
+  {
+    "location": {
+      "file": "/home/runner/work/K5-L3L4-Track2-DAY20-CanXuanNghia-2A202603805-Quality-Governance/K5-L3L4-Track2-DAY20-CanXuanNghia-2A202603805-Quality-Governance/policy/orders_authz_test.rego",
+      "row": 31,
+      "col": 1
+    },
+    "package": "data.orders_authz",
+    "name": "test_deny_other_region",
+    "duration": 423338
+  },
+  {
+    "location": {
+      "file": "/home/runner/work/K5-L3L4-Track2-DAY20-CanXuanNghia-2A202603805-Quality-Governance/K5-L3L4-Track2-DAY20-CanXuanNghia-2A202603805-Quality-Governance/policy/orders_authz_test.rego",
+      "row": 26,
+      "col": 1
+    },
+    "package": "data.orders_authz",
+    "name": "test_deny_resource",
+    "duration": 455536
+  },
+  {
+    "location": {
+      "file": "/home/runner/work/K5-L3L4-Track2-DAY20-CanXuanNghia-2A202603805-Quality-Governance/K5-L3L4-Track2-DAY20-CanXuanNghia-2A202603805-Quality-Governance/policy/orders_authz_test.rego",
+      "row": 16,
+      "col": 1
+    },
+    "package": "data.orders_authz",
+    "name": "test_deny_role",
+    "duration": 797092
+  },
+  {
+    "location": {
+      "file": "/home/runner/work/K5-L3L4-Track2-DAY20-CanXuanNghia-2A202603805-Quality-Governance/K5-L3L4-Track2-DAY20-CanXuanNghia-2A202603805-Quality-Governance/policy/orders_authz_test.rego",
+      "row": 12,
+      "col": 1
+    },
+    "package": "data.orders_authz",
+    "name": "test_unknown",
+    "duration": 487034
+  },
+  {
+    "location": {
+      "file": "/home/runner/work/K5-L3L4-Track2-DAY20-CanXuanNghia-2A202603805-Quality-Governance/K5-L3L4-Track2-DAY20-CanXuanNghia-2A202603805-Quality-Governance/policy/orders_authz_test.rego",
+      "row": 21,
+      "col": 1
+    },
+    "package": "data.orders_authz",
+    "name": "test_deny_write",
+    "duration": 570740
+  }
+]

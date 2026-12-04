@@ -1,0 +1,998 @@
+{
+  "http_codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+  ],
+  "jobs": {
+    "totalCount": 4,
+    "jobs": [
+      {
+        "id": {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "serve_orders_agent"
+        },
+        "type": "BATCH",
+        "name": "serve_orders_agent",
+        "simpleName": "serve_orders_agent",
+        "parentJobName": null,
+        "parentJobUuid": null,
+        "createdAt": "2026-12-03T02:00:04Z",
+        "updatedAt": "2026-12-03T02:00:05Z",
+        "namespace": "urn:ai20k:t2:day20",
+        "inputs": [
+          {
+            "namespace": "urn:ai20k:t2:day20",
+            "name": "silver.orders"
+          }
+        ],
+        "outputs": [
+          {
+            "namespace": "urn:ai20k:t2:day20",
+            "name": "serving.orders_agent"
+          }
+        ],
+        "location": null,
+        "description": null,
+        "latestRun": {
+          "id": "763e91db-d3fc-519b-8144-86dd497712ef",
+          "createdAt": "2026-12-03T02:00:04Z",
+          "updatedAt": "2026-12-03T02:00:05Z",
+          "nominalStartTime": null,
+          "nominalEndTime": null,
+          "state": "COMPLETED",
+          "startedAt": "2026-12-03T02:00:04Z",
+          "endedAt": "2026-12-03T02:00:05Z",
+          "durationMs": 1000,
+          "args": {},
+          "jobVersion": {
+            "namespace": "urn:ai20k:t2:day20",
+            "name": "serve_orders_agent",
+            "version": "0fc15efd-56e4-3744-aa7f-ab19eae1ef2d"
+          },
+          "inputDatasetVersions": [
+            {
+              "datasetVersionId": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "silver.orders",
+                "version": "2432dfe6-3ac3-3907-b429-6ea11d5cc7d6"
+              },
+              "facets": {}
+            }
+          ],
+          "outputDatasetVersions": [
+            {
+              "datasetVersionId": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "serving.orders_agent",
+                "version": "32299dfb-7e60-3877-84dc-a7fc2abd9770"
+              },
+              "facets": {}
+            }
+          ],
+          "facets": {}
+        },
+        "latestRuns": [
+          {
+            "id": "763e91db-d3fc-519b-8144-86dd497712ef",
+            "createdAt": "2026-12-03T02:00:04Z",
+            "updatedAt": "2026-12-03T02:00:05Z",
+            "nominalStartTime": null,
+            "nominalEndTime": null,
+            "state": "COMPLETED",
+            "startedAt": "2026-12-03T02:00:04Z",
+            "endedAt": "2026-12-03T02:00:05Z",
+            "durationMs": 1000,
+            "args": {},
+            "jobVersion": {
+              "namespace": "urn:ai20k:t2:day20",
+              "name": "serve_orders_agent",
+              "version": "0fc15efd-56e4-3744-aa7f-ab19eae1ef2d"
+            },
+            "inputDatasetVersions": [
+              {
+                "datasetVersionId": {
+                  "namespace": "urn:ai20k:t2:day20",
+                  "name": "silver.orders",
+                  "version": "2432dfe6-3ac3-3907-b429-6ea11d5cc7d6"
+                },
+                "facets": {}
+              }
+            ],
+            "outputDatasetVersions": [
+              {
+                "datasetVersionId": {
+                  "namespace": "urn:ai20k:t2:day20",
+                  "name": "serving.orders_agent",
+                  "version": "32299dfb-7e60-3877-84dc-a7fc2abd9770"
+                },
+                "facets": {}
+              }
+            ],
+            "facets": {}
+          }
+        ],
+        "facets": {},
+        "currentVersion": "dd0a4963-7089-4547-be53-317c0fed856f",
+        "labels": [],
+        "tags": []
+      },
+      {
+        "id": {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "publish_gold"
+        },
+        "type": "BATCH",
+        "name": "publish_gold",
+        "simpleName": "publish_gold",
+        "parentJobName": null,
+        "parentJobUuid": null,
+        "createdAt": "2026-12-03T02:00:02Z",
+        "updatedAt": "2026-12-03T02:00:03Z",
+        "namespace": "urn:ai20k:t2:day20",
+        "inputs": [
+          {
+            "namespace": "urn:ai20k:t2:day20",
+            "name": "silver.orders"
+          }
+        ],
+        "outputs": [
+          {
+            "namespace": "urn:ai20k:t2:day20",
+            "name": "gold.orders"
+          }
+        ],
+        "location": null,
+        "description": null,
+        "latestRun": {
+          "id": "6ec17e71-5cc7-5e49-9440-86ef278dc0ab",
+          "createdAt": "2026-12-03T02:00:02Z",
+          "updatedAt": "2026-12-03T02:00:03Z",
+          "nominalStartTime": null,
+          "nominalEndTime": null,
+          "state": "COMPLETED",
+          "startedAt": "2026-12-03T02:00:02Z",
+          "endedAt": "2026-12-03T02:00:03Z",
+          "durationMs": 1000,
+          "args": {},
+          "jobVersion": {
+            "namespace": "urn:ai20k:t2:day20",
+            "name": "publish_gold",
+            "version": "d157af62-51b2-3e54-bd8a-1a606bdb0b15"
+          },
+          "inputDatasetVersions": [
+            {
+              "datasetVersionId": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "silver.orders",
+                "version": "2432dfe6-3ac3-3907-b429-6ea11d5cc7d6"
+              },
+              "facets": {}
+            }
+          ],
+          "outputDatasetVersions": [
+            {
+              "datasetVersionId": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "gold.orders",
+                "version": "bd9cb04c-9a13-3158-861a-0ae853e2316b"
+              },
+              "facets": {}
+            }
+          ],
+          "facets": {}
+        },
+        "latestRuns": [
+          {
+            "id": "6ec17e71-5cc7-5e49-9440-86ef278dc0ab",
+            "createdAt": "2026-12-03T02:00:02Z",
+            "updatedAt": "2026-12-03T02:00:03Z",
+            "nominalStartTime": null,
+            "nominalEndTime": null,
+            "state": "COMPLETED",
+            "startedAt": "2026-12-03T02:00:02Z",
+            "endedAt": "2026-12-03T02:00:03Z",
+            "durationMs": 1000,
+            "args": {},
+            "jobVersion": {
+              "namespace": "urn:ai20k:t2:day20",
+              "name": "publish_gold",
+              "version": "d157af62-51b2-3e54-bd8a-1a606bdb0b15"
+            },
+            "inputDatasetVersions": [
+              {
+                "datasetVersionId": {
+                  "namespace": "urn:ai20k:t2:day20",
+                  "name": "silver.orders",
+                  "version": "2432dfe6-3ac3-3907-b429-6ea11d5cc7d6"
+                },
+                "facets": {}
+              }
+            ],
+            "outputDatasetVersions": [
+              {
+                "datasetVersionId": {
+                  "namespace": "urn:ai20k:t2:day20",
+                  "name": "gold.orders",
+                  "version": "bd9cb04c-9a13-3158-861a-0ae853e2316b"
+                },
+                "facets": {}
+              }
+            ],
+            "facets": {}
+          }
+        ],
+        "facets": {},
+        "currentVersion": "3e08bb69-b0a0-4f31-87db-2fa4f52fe139",
+        "labels": [],
+        "tags": []
+      },
+      {
+        "id": {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "normalize_orders"
+        },
+        "type": "BATCH",
+        "name": "normalize_orders",
+        "simpleName": "normalize_orders",
+        "parentJobName": null,
+        "parentJobUuid": null,
+        "createdAt": "2026-12-03T02:00:00Z",
+        "updatedAt": "2026-12-03T02:00:01Z",
+        "namespace": "urn:ai20k:t2:day20",
+        "inputs": [
+          {
+            "namespace": "urn:ai20k:t2:day20",
+            "name": "bronze.order_events"
+          }
+        ],
+        "outputs": [
+          {
+            "namespace": "urn:ai20k:t2:day20",
+            "name": "silver.orders"
+          }
+        ],
+        "location": null,
+        "description": null,
+        "latestRun": {
+          "id": "c840ad71-0d4f-544e-8637-065fbd10fef4",
+          "createdAt": "2026-12-03T02:00:00Z",
+          "updatedAt": "2026-12-03T02:00:01Z",
+          "nominalStartTime": null,
+          "nominalEndTime": null,
+          "state": "COMPLETED",
+          "startedAt": "2026-12-03T02:00:00Z",
+          "endedAt": "2026-12-03T02:00:01Z",
+          "durationMs": 1000,
+          "args": {},
+          "jobVersion": {
+            "namespace": "urn:ai20k:t2:day20",
+            "name": "normalize_orders",
+            "version": "67b4b801-4d86-3615-b6ef-01352cf40995"
+          },
+          "inputDatasetVersions": [
+            {
+              "datasetVersionId": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "bronze.order_events",
+                "version": "2328bde8-1cd2-3abb-bbfa-2a4c64b8dafb"
+              },
+              "facets": {}
+            }
+          ],
+          "outputDatasetVersions": [
+            {
+              "datasetVersionId": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "silver.orders",
+                "version": "2432dfe6-3ac3-3907-b429-6ea11d5cc7d6"
+              },
+              "facets": {}
+            }
+          ],
+          "facets": {}
+        },
+        "latestRuns": [
+          {
+            "id": "c840ad71-0d4f-544e-8637-065fbd10fef4",
+            "createdAt": "2026-12-03T02:00:00Z",
+            "updatedAt": "2026-12-03T02:00:01Z",
+            "nominalStartTime": null,
+            "nominalEndTime": null,
+            "state": "COMPLETED",
+            "startedAt": "2026-12-03T02:00:00Z",
+            "endedAt": "2026-12-03T02:00:01Z",
+            "durationMs": 1000,
+            "args": {},
+            "jobVersion": {
+              "namespace": "urn:ai20k:t2:day20",
+              "name": "normalize_orders",
+              "version": "67b4b801-4d86-3615-b6ef-01352cf40995"
+            },
+            "inputDatasetVersions": [
+              {
+                "datasetVersionId": {
+                  "namespace": "urn:ai20k:t2:day20",
+                  "name": "bronze.order_events",
+                  "version": "2328bde8-1cd2-3abb-bbfa-2a4c64b8dafb"
+                },
+                "facets": {}
+              }
+            ],
+            "outputDatasetVersions": [
+              {
+                "datasetVersionId": {
+                  "namespace": "urn:ai20k:t2:day20",
+                  "name": "silver.orders",
+                  "version": "2432dfe6-3ac3-3907-b429-6ea11d5cc7d6"
+                },
+                "facets": {}
+              }
+            ],
+            "facets": {}
+          }
+        ],
+        "facets": {},
+        "currentVersion": "3b5878b8-74df-45d0-ad4f-eb7f7faf9f08",
+        "labels": [],
+        "tags": []
+      },
+      {
+        "id": {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "ingest_orders"
+        },
+        "type": "BATCH",
+        "name": "ingest_orders",
+        "simpleName": "ingest_orders",
+        "parentJobName": null,
+        "parentJobUuid": null,
+        "createdAt": "2026-12-03T01:57:00Z",
+        "updatedAt": "2026-12-03T01:58:00Z",
+        "namespace": "urn:ai20k:t2:day20",
+        "inputs": [
+          {
+            "namespace": "urn:ai20k:t2:day20",
+            "name": "source.orders"
+          }
+        ],
+        "outputs": [
+          {
+            "namespace": "urn:ai20k:t2:day20",
+            "name": "bronze.order_events"
+          }
+        ],
+        "location": null,
+        "description": null,
+        "latestRun": {
+          "id": "9b7f7fdf-d7fc-4ad5-8d52-652cb5c1ad15",
+          "createdAt": "2026-12-03T01:57:00Z",
+          "updatedAt": "2026-12-03T01:58:00Z",
+          "nominalStartTime": null,
+          "nominalEndTime": null,
+          "state": "COMPLETED",
+          "startedAt": "2026-12-03T01:57:00Z",
+          "endedAt": "2026-12-03T01:58:00Z",
+          "durationMs": 60000,
+          "args": {},
+          "jobVersion": {
+            "namespace": "urn:ai20k:t2:day20",
+            "name": "ingest_orders",
+            "version": "85b29856-5365-32cb-99af-9d7e590a1fa0"
+          },
+          "inputDatasetVersions": [
+            {
+              "datasetVersionId": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "source.orders",
+                "version": "aa1244d2-f48d-3931-a36e-268d860f2bcd"
+              },
+              "facets": {}
+            }
+          ],
+          "outputDatasetVersions": [
+            {
+              "datasetVersionId": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "bronze.order_events",
+                "version": "2328bde8-1cd2-3abb-bbfa-2a4c64b8dafb"
+              },
+              "facets": {}
+            }
+          ],
+          "facets": {}
+        },
+        "latestRuns": [
+          {
+            "id": "9b7f7fdf-d7fc-4ad5-8d52-652cb5c1ad15",
+            "createdAt": "2026-12-03T01:57:00Z",
+            "updatedAt": "2026-12-03T01:58:00Z",
+            "nominalStartTime": null,
+            "nominalEndTime": null,
+            "state": "COMPLETED",
+            "startedAt": "2026-12-03T01:57:00Z",
+            "endedAt": "2026-12-03T01:58:00Z",
+            "durationMs": 60000,
+            "args": {},
+            "jobVersion": {
+              "namespace": "urn:ai20k:t2:day20",
+              "name": "ingest_orders",
+              "version": "85b29856-5365-32cb-99af-9d7e590a1fa0"
+            },
+            "inputDatasetVersions": [
+              {
+                "datasetVersionId": {
+                  "namespace": "urn:ai20k:t2:day20",
+                  "name": "source.orders",
+                  "version": "aa1244d2-f48d-3931-a36e-268d860f2bcd"
+                },
+                "facets": {}
+              }
+            ],
+            "outputDatasetVersions": [
+              {
+                "datasetVersionId": {
+                  "namespace": "urn:ai20k:t2:day20",
+                  "name": "bronze.order_events",
+                  "version": "2328bde8-1cd2-3abb-bbfa-2a4c64b8dafb"
+                },
+                "facets": {}
+              }
+            ],
+            "facets": {}
+          }
+        ],
+        "facets": {},
+        "currentVersion": "2f85303e-ca98-4fec-9e16-55c60d27938b",
+        "labels": [],
+        "tags": []
+      }
+    ]
+  },
+  "verified_runs": [
+    {
+      "job": "ingest_orders",
+      "run_ids": [
+        "9b7f7fdf-d7fc-4ad5-8d52-652cb5c1ad15"
+      ]
+    },
+    {
+      "job": "normalize_orders",
+      "run_ids": [
+        "c840ad71-0d4f-544e-8637-065fbd10fef4"
+      ]
+    },
+    {
+      "job": "publish_gold",
+      "run_ids": [
+        "6ec17e71-5cc7-5e49-9440-86ef278dc0ab"
+      ]
+    },
+    {
+      "job": "serve_orders_agent",
+      "run_ids": [
+        "763e91db-d3fc-519b-8144-86dd497712ef"
+      ]
+    }
+  ],
+  "lineage": {
+    "endpoint": "namespaces/{namespace}/jobs/{job}",
+    "graphs": {
+      "ingest_orders": {
+        "id": {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "ingest_orders"
+        },
+        "type": "BATCH",
+        "name": "ingest_orders",
+        "simpleName": "ingest_orders",
+        "parentJobName": null,
+        "parentJobUuid": null,
+        "createdAt": "2026-12-03T01:57:00Z",
+        "updatedAt": "2026-12-03T01:58:00Z",
+        "namespace": "urn:ai20k:t2:day20",
+        "inputs": [
+          {
+            "namespace": "urn:ai20k:t2:day20",
+            "name": "source.orders"
+          }
+        ],
+        "outputs": [
+          {
+            "namespace": "urn:ai20k:t2:day20",
+            "name": "bronze.order_events"
+          }
+        ],
+        "location": null,
+        "description": null,
+        "latestRun": {
+          "id": "9b7f7fdf-d7fc-4ad5-8d52-652cb5c1ad15",
+          "createdAt": "2026-12-03T01:57:00Z",
+          "updatedAt": "2026-12-03T01:58:00Z",
+          "nominalStartTime": null,
+          "nominalEndTime": null,
+          "state": "COMPLETED",
+          "startedAt": "2026-12-03T01:57:00Z",
+          "endedAt": "2026-12-03T01:58:00Z",
+          "durationMs": 60000,
+          "args": {},
+          "jobVersion": {
+            "namespace": "urn:ai20k:t2:day20",
+            "name": "ingest_orders",
+            "version": "85b29856-5365-32cb-99af-9d7e590a1fa0"
+          },
+          "inputDatasetVersions": [
+            {
+              "datasetVersionId": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "source.orders",
+                "version": "aa1244d2-f48d-3931-a36e-268d860f2bcd"
+              },
+              "facets": {}
+            }
+          ],
+          "outputDatasetVersions": [
+            {
+              "datasetVersionId": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "bronze.order_events",
+                "version": "2328bde8-1cd2-3abb-bbfa-2a4c64b8dafb"
+              },
+              "facets": {}
+            }
+          ],
+          "facets": {}
+        },
+        "latestRuns": [
+          {
+            "id": "9b7f7fdf-d7fc-4ad5-8d52-652cb5c1ad15",
+            "createdAt": "2026-12-03T01:57:00Z",
+            "updatedAt": "2026-12-03T01:58:00Z",
+            "nominalStartTime": null,
+            "nominalEndTime": null,
+            "state": "COMPLETED",
+            "startedAt": "2026-12-03T01:57:00Z",
+            "endedAt": "2026-12-03T01:58:00Z",
+            "durationMs": 60000,
+            "args": {},
+            "jobVersion": {
+              "namespace": "urn:ai20k:t2:day20",
+              "name": "ingest_orders",
+              "version": "85b29856-5365-32cb-99af-9d7e590a1fa0"
+            },
+            "inputDatasetVersions": [
+              {
+                "datasetVersionId": {
+                  "namespace": "urn:ai20k:t2:day20",
+                  "name": "source.orders",
+                  "version": "aa1244d2-f48d-3931-a36e-268d860f2bcd"
+                },
+                "facets": {}
+              }
+            ],
+            "outputDatasetVersions": [
+              {
+                "datasetVersionId": {
+                  "namespace": "urn:ai20k:t2:day20",
+                  "name": "bronze.order_events",
+                  "version": "2328bde8-1cd2-3abb-bbfa-2a4c64b8dafb"
+                },
+                "facets": {}
+              }
+            ],
+            "facets": {}
+          }
+        ],
+        "facets": {},
+        "currentVersion": "2f85303e-ca98-4fec-9e16-55c60d27938b",
+        "labels": [],
+        "tags": []
+      },
+      "normalize_orders": {
+        "id": {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "normalize_orders"
+        },
+        "type": "BATCH",
+        "name": "normalize_orders",
+        "simpleName": "normalize_orders",
+        "parentJobName": null,
+        "parentJobUuid": null,
+        "createdAt": "2026-12-03T02:00:00Z",
+        "updatedAt": "2026-12-03T02:00:01Z",
+        "namespace": "urn:ai20k:t2:day20",
+        "inputs": [
+          {
+            "namespace": "urn:ai20k:t2:day20",
+            "name": "bronze.order_events"
+          }
+        ],
+        "outputs": [
+          {
+            "namespace": "urn:ai20k:t2:day20",
+            "name": "silver.orders"
+          }
+        ],
+        "location": null,
+        "description": null,
+        "latestRun": {
+          "id": "c840ad71-0d4f-544e-8637-065fbd10fef4",
+          "createdAt": "2026-12-03T02:00:00Z",
+          "updatedAt": "2026-12-03T02:00:01Z",
+          "nominalStartTime": null,
+          "nominalEndTime": null,
+          "state": "COMPLETED",
+          "startedAt": "2026-12-03T02:00:00Z",
+          "endedAt": "2026-12-03T02:00:01Z",
+          "durationMs": 1000,
+          "args": {},
+          "jobVersion": {
+            "namespace": "urn:ai20k:t2:day20",
+            "name": "normalize_orders",
+            "version": "67b4b801-4d86-3615-b6ef-01352cf40995"
+          },
+          "inputDatasetVersions": [
+            {
+              "datasetVersionId": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "bronze.order_events",
+                "version": "2328bde8-1cd2-3abb-bbfa-2a4c64b8dafb"
+              },
+              "facets": {}
+            }
+          ],
+          "outputDatasetVersions": [
+            {
+              "datasetVersionId": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "silver.orders",
+                "version": "2432dfe6-3ac3-3907-b429-6ea11d5cc7d6"
+              },
+              "facets": {}
+            }
+          ],
+          "facets": {}
+        },
+        "latestRuns": [
+          {
+            "id": "c840ad71-0d4f-544e-8637-065fbd10fef4",
+            "createdAt": "2026-12-03T02:00:00Z",
+            "updatedAt": "2026-12-03T02:00:01Z",
+            "nominalStartTime": null,
+            "nominalEndTime": null,
+            "state": "COMPLETED",
+            "startedAt": "2026-12-03T02:00:00Z",
+            "endedAt": "2026-12-03T02:00:01Z",
+            "durationMs": 1000,
+            "args": {},
+            "jobVersion": {
+              "namespace": "urn:ai20k:t2:day20",
+              "name": "normalize_orders",
+              "version": "67b4b801-4d86-3615-b6ef-01352cf40995"
+            },
+            "inputDatasetVersions": [
+              {
+                "datasetVersionId": {
+                  "namespace": "urn:ai20k:t2:day20",
+                  "name": "bronze.order_events",
+                  "version": "2328bde8-1cd2-3abb-bbfa-2a4c64b8dafb"
+                },
+                "facets": {}
+              }
+            ],
+            "outputDatasetVersions": [
+              {
+                "datasetVersionId": {
+                  "namespace": "urn:ai20k:t2:day20",
+                  "name": "silver.orders",
+                  "version": "2432dfe6-3ac3-3907-b429-6ea11d5cc7d6"
+                },
+                "facets": {}
+              }
+            ],
+            "facets": {}
+          }
+        ],
+        "facets": {},
+        "currentVersion": "3b5878b8-74df-45d0-ad4f-eb7f7faf9f08",
+        "labels": [],
+        "tags": []
+      },
+      "publish_gold": {
+        "id": {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "publish_gold"
+        },
+        "type": "BATCH",
+        "name": "publish_gold",
+        "simpleName": "publish_gold",
+        "parentJobName": null,
+        "parentJobUuid": null,
+        "createdAt": "2026-12-03T02:00:02Z",
+        "updatedAt": "2026-12-03T02:00:03Z",
+        "namespace": "urn:ai20k:t2:day20",
+        "inputs": [
+          {
+            "namespace": "urn:ai20k:t2:day20",
+            "name": "silver.orders"
+          }
+        ],
+        "outputs": [
+          {
+            "namespace": "urn:ai20k:t2:day20",
+            "name": "gold.orders"
+          }
+        ],
+        "location": null,
+        "description": null,
+        "latestRun": {
+          "id": "6ec17e71-5cc7-5e49-9440-86ef278dc0ab",
+          "createdAt": "2026-12-03T02:00:02Z",
+          "updatedAt": "2026-12-03T02:00:03Z",
+          "nominalStartTime": null,
+          "nominalEndTime": null,
+          "state": "COMPLETED",
+          "startedAt": "2026-12-03T02:00:02Z",
+          "endedAt": "2026-12-03T02:00:03Z",
+          "durationMs": 1000,
+          "args": {},
+          "jobVersion": {
+            "namespace": "urn:ai20k:t2:day20",
+            "name": "publish_gold",
+            "version": "d157af62-51b2-3e54-bd8a-1a606bdb0b15"
+          },
+          "inputDatasetVersions": [
+            {
+              "datasetVersionId": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "silver.orders",
+                "version": "2432dfe6-3ac3-3907-b429-6ea11d5cc7d6"
+              },
+              "facets": {}
+            }
+          ],
+          "outputDatasetVersions": [
+            {
+              "datasetVersionId": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "gold.orders",
+                "version": "bd9cb04c-9a13-3158-861a-0ae853e2316b"
+              },
+              "facets": {}
+            }
+          ],
+          "facets": {}
+        },
+        "latestRuns": [
+          {
+            "id": "6ec17e71-5cc7-5e49-9440-86ef278dc0ab",
+            "createdAt": "2026-12-03T02:00:02Z",
+            "updatedAt": "2026-12-03T02:00:03Z",
+            "nominalStartTime": null,
+            "nominalEndTime": null,
+            "state": "COMPLETED",
+            "startedAt": "2026-12-03T02:00:02Z",
+            "endedAt": "2026-12-03T02:00:03Z",
+            "durationMs": 1000,
+            "args": {},
+            "jobVersion": {
+              "namespace": "urn:ai20k:t2:day20",
+              "name": "publish_gold",
+              "version": "d157af62-51b2-3e54-bd8a-1a606bdb0b15"
+            },
+            "inputDatasetVersions": [
+              {
+                "datasetVersionId": {
+                  "namespace": "urn:ai20k:t2:day20",
+                  "name": "silver.orders",
+                  "version": "2432dfe6-3ac3-3907-b429-6ea11d5cc7d6"
+                },
+                "facets": {}
+              }
+            ],
+            "outputDatasetVersions": [
+              {
+                "datasetVersionId": {
+                  "namespace": "urn:ai20k:t2:day20",
+                  "name": "gold.orders",
+                  "version": "bd9cb04c-9a13-3158-861a-0ae853e2316b"
+                },
+                "facets": {}
+              }
+            ],
+            "facets": {}
+          }
+        ],
+        "facets": {},
+        "currentVersion": "3e08bb69-b0a0-4f31-87db-2fa4f52fe139",
+        "labels": [],
+        "tags": []
+      },
+      "serve_orders_agent": {
+        "id": {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "serve_orders_agent"
+        },
+        "type": "BATCH",
+        "name": "serve_orders_agent",
+        "simpleName": "serve_orders_agent",
+        "parentJobName": null,
+        "parentJobUuid": null,
+        "createdAt": "2026-12-03T02:00:04Z",
+        "updatedAt": "2026-12-03T02:00:05Z",
+        "namespace": "urn:ai20k:t2:day20",
+        "inputs": [
+          {
+            "namespace": "urn:ai20k:t2:day20",
+            "name": "silver.orders"
+          }
+        ],
+        "outputs": [
+          {
+            "namespace": "urn:ai20k:t2:day20",
+            "name": "serving.orders_agent"
+          }
+        ],
+        "location": null,
+        "description": null,
+        "latestRun": {
+          "id": "763e91db-d3fc-519b-8144-86dd497712ef",
+          "createdAt": "2026-12-03T02:00:04Z",
+          "updatedAt": "2026-12-03T02:00:05Z",
+          "nominalStartTime": null,
+          "nominalEndTime": null,
+          "state": "COMPLETED",
+          "startedAt": "2026-12-03T02:00:04Z",
+          "endedAt": "2026-12-03T02:00:05Z",
+          "durationMs": 1000,
+          "args": {},
+          "jobVersion": {
+            "namespace": "urn:ai20k:t2:day20",
+            "name": "serve_orders_agent",
+            "version": "0fc15efd-56e4-3744-aa7f-ab19eae1ef2d"
+          },
+          "inputDatasetVersions": [
+            {
+              "datasetVersionId": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "silver.orders",
+                "version": "2432dfe6-3ac3-3907-b429-6ea11d5cc7d6"
+              },
+              "facets": {}
+            }
+          ],
+          "outputDatasetVersions": [
+            {
+              "datasetVersionId": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "serving.orders_agent",
+                "version": "32299dfb-7e60-3877-84dc-a7fc2abd9770"
+              },
+              "facets": {}
+            }
+          ],
+          "facets": {}
+        },
+        "latestRuns": [
+          {
+            "id": "763e91db-d3fc-519b-8144-86dd497712ef",
+            "createdAt": "2026-12-03T02:00:04Z",
+            "updatedAt": "2026-12-03T02:00:05Z",
+            "nominalStartTime": null,
+            "nominalEndTime": null,
+            "state": "COMPLETED",
+            "startedAt": "2026-12-03T02:00:04Z",
+            "endedAt": "2026-12-03T02:00:05Z",
+            "durationMs": 1000,
+            "args": {},
+            "jobVersion": {
+              "namespace": "urn:ai20k:t2:day20",
+              "name": "serve_orders_agent",
+              "version": "0fc15efd-56e4-3744-aa7f-ab19eae1ef2d"
+            },
+            "inputDatasetVersions": [
+              {
+                "datasetVersionId": {
+                  "namespace": "urn:ai20k:t2:day20",
+                  "name": "silver.orders",
+                  "version": "2432dfe6-3ac3-3907-b429-6ea11d5cc7d6"
+                },
+                "facets": {}
+              }
+            ],
+            "outputDatasetVersions": [
+              {
+                "datasetVersionId": {
+                  "namespace": "urn:ai20k:t2:day20",
+                  "name": "serving.orders_agent",
+                  "version": "32299dfb-7e60-3877-84dc-a7fc2abd9770"
+                },
+                "facets": {}
+              }
+            ],
+            "facets": {}
+          }
+        ],
+        "facets": {},
+        "currentVersion": "dd0a4963-7089-4547-be53-317c0fed856f",
+        "labels": [],
+        "tags": []
+      }
+    },
+    "expected_edges": [
+      [
+        "dataset:urn:ai20k:t2:day20:bronze.order_events",
+        "job:urn:ai20k:t2:day20:normalize_orders"
+      ],
+      [
+        "dataset:urn:ai20k:t2:day20:silver.orders",
+        "job:urn:ai20k:t2:day20:publish_gold"
+      ],
+      [
+        "dataset:urn:ai20k:t2:day20:silver.orders",
+        "job:urn:ai20k:t2:day20:serve_orders_agent"
+      ],
+      [
+        "dataset:urn:ai20k:t2:day20:source.orders",
+        "job:urn:ai20k:t2:day20:ingest_orders"
+      ],
+      [
+        "job:urn:ai20k:t2:day20:ingest_orders",
+        "dataset:urn:ai20k:t2:day20:bronze.order_events"
+      ],
+      [
+        "job:urn:ai20k:t2:day20:normalize_orders",
+        "dataset:urn:ai20k:t2:day20:silver.orders"
+      ],
+      [
+        "job:urn:ai20k:t2:day20:publish_gold",
+        "dataset:urn:ai20k:t2:day20:gold.orders"
+      ],
+      [
+        "job:urn:ai20k:t2:day20:serve_orders_agent",
+        "dataset:urn:ai20k:t2:day20:serving.orders_agent"
+      ]
+    ],
+    "observed_edges": [
+      [
+        "dataset:urn:ai20k:t2:day20:bronze.order_events",
+        "job:urn:ai20k:t2:day20:normalize_orders"
+      ],
+      [
+        "dataset:urn:ai20k:t2:day20:silver.orders",
+        "job:urn:ai20k:t2:day20:publish_gold"
+      ],
+      [
+        "dataset:urn:ai20k:t2:day20:silver.orders",
+        "job:urn:ai20k:t2:day20:serve_orders_agent"
+      ],
+      [
+        "dataset:urn:ai20k:t2:day20:source.orders",
+        "job:urn:ai20k:t2:day20:ingest_orders"
+      ],
+      [
+        "job:urn:ai20k:t2:day20:ingest_orders",
+        "dataset:urn:ai20k:t2:day20:bronze.order_events"
+      ],
+      [
+        "job:urn:ai20k:t2:day20:normalize_orders",
+        "dataset:urn:ai20k:t2:day20:silver.orders"
+      ],
+      [
+        "job:urn:ai20k:t2:day20:publish_gold",
+        "dataset:urn:ai20k:t2:day20:gold.orders"
+      ],
+      [
+        "job:urn:ai20k:t2:day20:serve_orders_agent",
+        "dataset:urn:ai20k:t2:day20:serving.orders_agent"
+      ]
+    ],
+    "matched": true
+  },
+  "transport_note": "Schema facets added from declared column edges; original CP4 events unchanged. Directed graph compared against persisted job inputs/outputs; avoids Marquez 0.51.1 URN NodeId parsing and upstream SQL defects."
+}

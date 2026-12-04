@@ -1,0 +1,14 @@
+{
+  "issues": [
+    "PHONE_CLASSIFICATION",
+    "AMOUNT_REQUIRED",
+    "STATUS_ENUM",
+    "PRIMARY_KEY"
+  ],
+  "sample_count": 50,
+  "sample_fields": [
+    "status",
+    "amount_vnd",
+    "currency"
+  ]
+}

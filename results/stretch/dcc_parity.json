@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "case": "minor_rename",
+      "core": "BLOCK",
+      "core_reason": "BREAKING_REQUIRES_MAJOR",
+      "breaking_exit": 1,
+      "ci_exit": 0,
+      "junit": "minor_rename.xml",
+      "junit_tests": 17
+    },
+    {
+      "case": "major_unapproved",
+      "core": "BLOCK",
+      "core_reason": "MISSING_CONSUMER_APPROVAL",
+      "breaking_exit": 1,
+      "ci_exit": 0,
+      "junit": "major_unapproved.xml",
+      "junit_tests": 17
+    },
+    {
+      "case": "major_approved",
+      "core": "PASS",
+      "core_reason": "MIGRATION_VERIFIED",
+      "breaking_exit": 1,
+      "ci_exit": 0,
+      "junit": "major_approved.xml",
+      "junit_tests": 17
+    }
+  ],
+  "tool": "datacontract-cli 1.2.12",
+  "explanation": "DCC breaking detects removed status/added order_status regardless of major version. DCC ci validates candidate schema and rows in an independent compatible DuckDB file; it does not enforce the trusted consumer approval registry, candidate digest or migration policy. Therefore all three candidates can pass DCC ci while core intentionally BLOCKs the first two."
+}

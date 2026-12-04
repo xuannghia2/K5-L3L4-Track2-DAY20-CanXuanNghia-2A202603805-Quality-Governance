@@ -1,0 +1,41 @@
+Testing 
+/home/runner/work/K5-L3L4-Track2-DAY20-CanXuanNghia-2A202603805-Quality-Governan
+ce/K5-L3L4-Track2-DAY20-CanXuanNghia-2A202603805-Quality-Governance/results/stre
+tch/dcc-z0cm_26i/minor_rename.odcs.yaml
+Written junit test results to 
+/home/runner/work/K5-L3L4-Track2-DAY20-CanXuanNghia-2A202603805-Quality-Governan
+ce/K5-L3L4-Track2-DAY20-CanXuanNghia-2A202603805-Quality-Governance/results/stre
+tch/minor_rename.xml
+╭────────┬────────────────────────────────────────────┬──────────────┬─────────╮
+│ Result │ Check                                      │ Field        │ Details │
+├────────┼────────────────────────────────────────────┼──────────────┼─────────┤
+│ passed │ Check that field 'amount_vnd' is present   │ amount_vnd   │         │
+│ passed │ Check that field amount_vnd has type       │ amount_vnd   │         │
+│        │ integer                                    │              │         │
+│ passed │ Check that field amount_vnd has no missing │ amount_vnd   │         │
+│        │ values                                     │              │         │
+│ passed │ Check that field 'currency' is present     │ currency     │         │
+│ passed │ Check that field currency has type string  │ currency     │         │
+│ passed │ Check that field currency has no missing   │ currency     │         │
+│        │ values                                     │              │         │
+│ passed │ Check that field 'customer_id' is present  │ customer_id  │         │
+│ passed │ Check that field customer_id has type      │ customer_id  │         │
+│        │ string                                     │              │         │
+│ passed │ Check that field customer_id has no        │ customer_id  │         │
+│        │ missing values                             │              │         │
+│ passed │ Check that field 'order_id' is present     │ order_id     │         │
+│ passed │ Check that field order_id has type string  │ order_id     │         │
+│ passed │ Check that field order_id has no missing   │ order_id     │         │
+│        │ values                                     │              │         │
+│ passed │ Check that primary key field order_id has  │ order_id     │         │
+│        │ no duplicate values                        │              │         │
+│ passed │ Check that field 'order_status' is present │ order_status │         │
+│ passed │ Check that field order_status has type     │ order_status │         │
+│        │ string                                     │              │         │
+│ passed │ Check that field order_status has no       │ order_status │         │
+│        │ missing values                             │              │         │
+│ passed │ Check that field order_status only         │ order_status │         │
+│        │ contains enum values ['pending', 'paid',   │              │         │
+│        │ 'cancelled', 'refunded']                   │              │         │
+╰────────┴────────────────────────────────────────────┴──────────────┴─────────╯
+🟢 Data contract is valid. Ran 17 checks. Took 1.133924 seconds.

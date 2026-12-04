@@ -1,0 +1,9 @@
+{
+  "commit": "3b0dd4878e8b23f2cf5de80101b8e29e5601e520",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "llm_mode": "mock",
+  "airflow_mode": "fixture_simulation",
+  "mlflow_backend": "local_sqlite",
+  "source": "Public synthetic fixtures; no hidden cases or real personal data."
+}
