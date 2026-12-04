@@ -52,7 +52,7 @@ jobs:
       PYTHONUTF8: '1'
       LLM_MODE: mock
       LAB_OPA_BIN: ${{ github.workspace }}/.work/tools/opa
-      COMPOSE_PROJECT_NAME: day20-stretch
+      COMPOSE_PROJECT_NAME: vin-t2d20-stretch
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
